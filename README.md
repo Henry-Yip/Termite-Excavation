@@ -9,7 +9,7 @@ T, shapes the tunnel network: the slower termites dig, the more meshed their tun
 
 | Folder | What is in it |
 |---|---|
-| `Slides/` | The slides of our talk (empty for now) |
+| `Slides/` | The slides of our talk (`Termite_Presentation.pptx`) |
 | `Code/` | The model, the experiments, the network pipeline and the scripts that build the slides |
 | `Results/runs/` | Raw results, one row per run |
 | `Results/sweep/`, `Results/sweep_more_grids/` | Pierre's sweep: every final grid (`final_grids.bin`), one row per run (`sensitivity_summary.csv`) and the settings; `sweep_more_grids` adds the grid sizes 125 to 275 |
