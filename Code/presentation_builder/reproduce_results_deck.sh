@@ -1,0 +1,37 @@
+#!/bin/sh
+# Rebuilds the results deck from Code/ and Results/: data (optional, many hours), figures, deck, PDF.
+#   sh Code/presentation_builder/reproduce_results_deck.sh          figures, deck, PDF from the saved results
+#   sh Code/presentation_builder/reproduce_results_deck.sh --data   also reruns every sweep behind them first
+# Needs the packages in Code/requirements.txt, Node with npm, and LibreOffice (soffice) for the PDF.
+# Writes Slides/Presentation_Results_Ants_Digging.pptx and .pdf.
+set -e
+cd "$(dirname "$0")/../.."
+PY=${PYTHON:-python3}
+
+if [ "$1" = "--data" ]; then
+  # Pierre's sweep, Results/sweep/, is in the repo; rerun it with
+  # $PY Code/sensitivity_analysis_sweep.py (several hours).
+  $PY Code/sensitivity_graph.py          # Results/runs/sensitivity_graph_runs.csv: graph of every saved run
+  $PY Code/sweep_dig_time.py             # Results/runs/dig_time_runs.csv: T from 1 to 1000
+  $PY Code/sweep_dig_time_fine.py        # Results/runs/dig_time_fine_runs.csv: midpoint against grid size
+  $PY Code/sweep_dig_time_by_D.py        # Results/runs/dig_time_by_D_runs.csv: midpoint against D
+  $PY Code/sweep_busy_forks.py           # Results/runs/busy_forks_runs.csv: knockout numbers
+  $PY Code/max_valency.py                # Results/runs/max_valency_runs.csv: nest degree
+  $PY Code/sensitivity_chambers.py       # Results/runs/chamber_sizes_runs.csv: nest area
+  $PY Code/new_metrics_check.py          # Results/runs/new_metrics_runs.csv: Ondrej's scan_analyze.py measures
+  $PY Code/sensitivity_graph_scaling.py  # numbers in the grid size notes
+  $PY Code/paper_table.py                # numbers in the limitations notes
+fi
+
+$PY Code/trap_experiment.py              # two trapped termites: animations and Results/runs/trap_runs.csv
+$PY Code/knockout_animation.py           # knockout animation
+$PY Code/talk_figures.py                 # every chart and picture of the talk
+$PY Code/presentation_builder/build_thumbnails.py
+
+cd Code/presentation_builder
+npm ci
+node build_talk.js                            # -> Slides/Presentation_Results_Ants_Digging.pptx
+STATIC=1 node build_talk.js                   # same deck, animations as their last frame, for the PDF
+cd static
+soffice --headless --convert-to pdf Presentation_Results_Ants_Digging.pptx
+cp Presentation_Results_Ants_Digging.pdf ../../../Slides/

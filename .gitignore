@@ -1,0 +1,8 @@
+__pycache__/
+.DS_Store
+node_modules/
+Code/presentation_builder/static/
+# made by the scripts, see README
+Code/sweep_figures/
+Code/figures/
+Code/animations/

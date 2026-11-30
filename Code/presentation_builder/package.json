@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "Builds Slides/Presentation_Results_Ants_Digging.pptx",
+  "dependencies": {
+    "pptxgenjs": "3.12.0"
+  }
+}
