@@ -23,12 +23,14 @@ T, shapes the tunnel network: the slower termites dig, the more meshed their tun
 | `graph_pipeline.py`, `scan_analyze.py` | Ondrej's network pipeline: tunnels to a graph, then faces, meshedness, chambers, degrees and more |
 | `sweep_*.py`, `sensitivity_graph*.py`, `sensitivity_chambers.py`, `max_valency.py`, `new_metrics_check.py`, `paper_table.py`, `trap_experiment.py` | The experiments; each writes one CSV in `Results/runs/` |
 | `calibration_table.py` | The model numbers on the calibration slide, from Ondrej's network measures |
+| `model_figures.py` | The pictures of the title, model and observables slides |
 | `talk_figures.py`, `slide_figures.py`, `knockout_animation.py`, `presentation_builder/` | The charts, pictures and animations, and the deck built from them |
 
 ## What each slide is made from
 
 | Slide | Script | Data in `Results/` |
 |---|---|---|
+| Title, model (environment, behaviour, encounters, simulation), analysis pipeline, metrics | `model_figures.py` | none, it reruns the runs |
 | Slow digging gives far more connected tunnels | `talk_figures.py` | `sweep/`, the typical run of 100 |
 | Two trapped termites fork when digging is slow | `trap_experiment.py` | `runs/trap_runs.csv` |
 | They fork because the tunnel end is still busy | `talk_figures.py` | diagram of the model rule |
@@ -50,8 +52,11 @@ T, shapes the tunnel network: the slower termites dig, the more meshed their tun
 The model numbers on the calibration slide were measured by Ondrej with scikit-image 0.25; the other slides use
 0.26, which leaves out 1- and 2-cell soil pillars and so gives slightly different numbers.
 
-Not in the repo yet: the real-nest numbers on the calibration slide (measured on images edited by hand) and the
-drawn figures on the model and pipeline slides.
+`model_figures.py` reruns the same runs as the title picture (G = 300, N = 9, T = 100) and the four runs of the
+simulation slide (N = 5, T = 100); they match the slides cell for cell. The rule diagrams and the pipeline steps
+are redrawn: the pipeline run on the slides came from an older model version, here it is the typical slow run.
+
+Not in the repo yet: the real-nest numbers on the calibration slide, measured on images edited by hand.
 
 ## Reproduce
 
