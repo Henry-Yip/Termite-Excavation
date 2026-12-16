@@ -189,6 +189,28 @@ def arena_meshedness(name):
     save(fig, name)
 
 
+def termite_pictures(name):
+    """The typical run (cells dug closest to the median of 100 seeds) for N = 3, 9, 15, fast and slow digging,
+    G = 100, paper's values. Backup slide."""
+    ns = (3, 9, 15)
+    fig, axes = plt.subplots(2, 3, figsize=(9.0, 6.4))
+    for row, (dig, label) in enumerate(speeds):
+        for col, n in enumerate(ns):
+            grid, cells, seed = typical_grid(dig, .9, n=n)
+            ax = axes[row, col]
+            ax.imshow(np.where(grid[..., None], palette[1], palette[0]).astype(np.uint8), interpolation="nearest")
+            ax.set_xticks([]); ax.set_yticks([])
+            for side in ax.spines.values():
+                side.set_visible(False)
+            if row == 0:
+                ax.set_title(f"N = {n}", fontsize=15, color=ink, pad=8)
+            if col == 0:
+                ax.set_ylabel(label, fontsize=13.5, color=dig_colors[dig], labelpad=10)
+            print(f"{name}: N = {n}, T = {dig}, seed {seed}, {cells} cells")
+    fig.tight_layout(h_pad=1.2, w_pad=.8)
+    save(fig, name)
+
+
 def arena_pictures(name, unit=1.25, gap=.4):
     """The typical slow run (T = 1000, N = 9) for G = 100, 200 and 300, drawn to one scale."""
     sizes = (100, 200, 300)
@@ -403,3 +425,4 @@ if __name__ == "__main__":
     tuning("talk_chamber_tuning.png", "avg_chamber_area", "Mean chamber area (cells)", "{:.1f}", 20)
     mechanism("talk_mechanism.png")
     routes("talk_routes.png")
+    termite_pictures("talk_termite_pictures.png")

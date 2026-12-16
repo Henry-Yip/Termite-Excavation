@@ -12,7 +12,7 @@ T, shapes the tunnel network: the slower termites dig, the more meshed their tun
 | `Slides/` | The slides of our talk (`Termite_Presentation.pptx`) |
 | `Code/` | The model, the experiments, the network pipeline and the scripts that build the slides |
 | `Results/runs/` | Raw results, one row per run |
-| `Results/sweep/`, `Results/sweep_more_grids/` | Pierre's sweep: every final grid (`final_grids.bin`), one row per run (`sensitivity_summary.csv`) and the settings; `sweep_more_grids` adds the grid sizes 125 to 275 |
+| `Results/sweep/`, `Results/sweep_more_grids/` | Pierre's sweep: every final grid (`final_grids.bin`), one row per run (`sensitivity_summary.csv`) and the settings; `sweep_more_grids` adds the grid sizes 125 to 275, and `network_metrics.csv` has Ondrej's network measures of those runs |
 
 ## Code
 
@@ -22,6 +22,7 @@ T, shapes the tunnel network: the slower termites dig, the more meshed their tun
 | `sensitivity_analysis_sweep.py`, `sensitivity_volume.py` | Pierre's sweep over passing, turning and deposit distance, 100 seeds per setting |
 | `graph_pipeline.py`, `scan_analyze.py` | Ondrej's network pipeline: tunnels to a graph, then faces, meshedness, chambers, degrees and more |
 | `sweep_*.py`, `sensitivity_graph*.py`, `sensitivity_chambers.py`, `max_valency.py`, `new_metrics_check.py`, `paper_table.py`, `trap_experiment.py` | The experiments; each writes one CSV in `Results/runs/` |
+| `calibration_table.py` | The model numbers on the calibration slide, from Ondrej's network measures |
 | `talk_figures.py`, `slide_figures.py`, `knockout_animation.py`, `presentation_builder/` | The charts, pictures and animations, and the deck built from them |
 
 ## What each slide is made from
@@ -41,8 +42,16 @@ T, shapes the tunnel network: the slower termites dig, the more meshed their tun
 | More turning and less passing raise meshedness | `sensitivity_graph.py` | `runs/sensitivity_graph_runs.csv` |
 | More turning and less passing add chambers | `sensitivity_graph.py` | `runs/sensitivity_graph_runs.csv` |
 | Passing less makes the nest bigger | `sensitivity_graph.py`, `sensitivity_chambers.py`, `max_valency.py` | `runs/sensitivity_graph_runs.csv`, `runs/chamber_sizes_runs.csv`, `runs/max_valency_runs.csv` |
+| A calibration problem (model column) | `calibration_table.py` | `sweep_more_grids/network_metrics.csv` |
+| Backup: slow digging gives more faces for every N | `talk_figures.py` | `sweep/` |
 | Limitations (comparison with the paper, in the notes) | `paper_table.py` | `runs/paper_table.csv` |
 | Backup: shortest paths and closeness | `new_metrics_check.py` (with `scan_analyze.py`) | `runs/new_metrics_runs.csv` |
+
+The model numbers on the calibration slide were measured by Ondrej with scikit-image 0.25; the other slides use
+0.26, which leaves out 1- and 2-cell soil pillars and so gives slightly different numbers.
+
+Not in the repo yet: the real-nest numbers on the calibration slide (measured on images edited by hand) and the
+drawn figures on the model and pipeline slides.
 
 ## Reproduce
 
