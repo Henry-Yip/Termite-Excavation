@@ -55,3 +55,8 @@ sh Code/presentation_builder/reproduce_results_deck.sh --data   # also reruns ev
 The deck build needs Node with npm, and LibreOffice (`soffice`) for the PDF; it writes the deck into `Slides/`.
 Pierre's sweep itself is rerun with `python Code/sensitivity_analysis_sweep.py` (several hours). Every run is
 seeded, so the results come out the same.
+
+## Licence
+
+The code and results are under the MIT licence (`LICENSE`). Pictures in the slides taken from other sources keep
+their own licences, given in each caption.
