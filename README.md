@@ -28,26 +28,37 @@ T, shapes the tunnel network: the slower termites dig, the more meshed their tun
 
 ## What each slide is made from
 
+Slide numbers and titles as in `Slides/Termite_Presentation.pptx`.
+
 | Slide | Script | Data in `Results/` |
 |---|---|---|
-| Title, model (environment, behaviour, encounters, simulation), analysis pipeline, metrics | `model_figures.py` | none, it reruns the runs |
-| Slow digging gives far more connected tunnels | `talk_figures.py` | `sweep/`, the typical run of 100 |
-| Two trapped termites fork when digging is slow | `trap_experiment.py` | `runs/trap_runs.csv` |
-| They fork because the tunnel end is still busy | `talk_figures.py` | diagram of the model rule |
-| Digs beside busy ends give forks and chambers | `sweep_dig_time.py` | `runs/dig_time_runs.csv` |
-| Knockout test: no forks at busy ends, no faces | `sweep_busy_forks.py`, `knockout_animation.py` | `runs/busy_forks_runs.csv` |
-| Slow digging also makes more chambers | `sweep_dig_time.py` | `runs/dig_time_runs.csv` |
-| Slow digging turns dead ends into junctions | `talk_figures.py`, `max_valency.py` | `sweep/`, `runs/max_valency_runs.csv` |
-| Slow digging nearly doubles the meshedness | `sweep_dig_time.py` | `runs/dig_time_runs.csv` |
-| Slow digging stays more meshed in bigger grids | `sensitivity_graph.py`, `sensitivity_graph_scaling.py` | `runs/sensitivity_graph_runs.csv`, `runs/graph_scaling_runs.csv` |
-| With 9 termites, meshedness rises at dig time 40 | `sweep_dig_time_fine.py`, `sweep_dig_time_by_D.py` | `runs/dig_time_fine_runs.csv`, `runs/dig_time_by_D_runs.csv` |
-| More turning and less passing raise meshedness | `sensitivity_graph.py` | `runs/sensitivity_graph_runs.csv` |
-| More turning and less passing add chambers | `sensitivity_graph.py` | `runs/sensitivity_graph_runs.csv` |
-| Passing less makes the nest bigger | `sensitivity_graph.py`, `sensitivity_chambers.py`, `max_valency.py` | `runs/sensitivity_graph_runs.csv`, `runs/chamber_sizes_runs.csv`, `runs/max_valency_runs.csv` |
-| A calibration problem (model column) | `calibration_table.py` | `sweep_more_grids/network_metrics.csv` |
-| Backup: slow digging gives more faces for every N | `talk_figures.py` | `sweep/` |
-| Limitations (comparison with the paper, in the notes) | `paper_table.py` | `runs/paper_table.csv` |
-| Backup: shortest paths and closeness | `new_metrics_check.py` (with `scan_analyze.py`) | `runs/new_metrics_runs.csv` |
+| 3. Title | `model_figures.py` | none, it reruns the run |
+| 6. Model: Environment | `model_figures.py` | none, it reruns the run |
+| 7. Model: Termite behaviour | `model_figures.py` | diagrams of the model rules |
+| 8. Model: Termite encounters | `model_figures.py` | diagrams of the model rules |
+| 9. Model: Simulation | `model_figures.py` | none, it reruns the runs |
+| 11. Observables: Analysis pipeline | `model_figures.py` (with `scan_analyze.py`) | none, it reruns the run |
+| 12–13. Observables: What are the metrics? | `model_figures.py` | example graph and formulas |
+| 14. Observables: A calibration problem (model column) | `calibration_table.py` | `sweep_more_grids/network_metrics.csv` |
+| 15. Results: Dig time | `talk_figures.py`, `presentation_builder/build_thumbnails.py` | `sweep/`, the typical run of 100 |
+| 16. Results: Simplest setting | `trap_experiment.py` | `runs/trap_runs.csv` |
+| 17. Results: Digs beside busy ends (diagram) | `talk_figures.py` | diagram of the model rule |
+| 18. Results: Digs beside busy ends (chart) | `sweep_dig_time.py`, `talk_figures.py` | `runs/dig_time_runs.csv` |
+| 19. Results: Slow digging adds chambers | `sweep_dig_time.py`, `talk_figures.py` | `runs/dig_time_runs.csv` |
+| 20. Results: Slow digging increases meshedness | `sweep_dig_time.py`, `talk_figures.py` | `runs/dig_time_runs.csv`, `sweep/` for the pictures |
+| 21. Results: Meshedness | `sensitivity_graph.py`, `talk_figures.py` | `runs/sensitivity_graph_runs.csv` |
+| 22. Results: Chambers | `sensitivity_graph.py`, `sensitivity_chambers.py`, `max_valency.py`, `talk_figures.py` | `runs/sensitivity_graph_runs.csv`, `runs/chamber_sizes_runs.csv`, `runs/max_valency_runs.csv` |
+| 23. Conclusion: Summary of results | `talk_figures.py`, `presentation_builder/build_thumbnails.py` | `sweep/`, the typical runs |
+| 30. Backup: Results outline | `presentation_builder/build_thumbnails.py` | small copies of the pictures above |
+| 31. Backup: Knockout test | `sweep_busy_forks.py`, `knockout_animation.py` | `runs/busy_forks_runs.csv` |
+| 32. Backup: Slow digging adds junctions | `max_valency.py`, `talk_figures.py` | `sweep/`, `runs/max_valency_runs.csv` |
+| 33. Backup: Slow digging increases meshedness (grid size) | `sensitivity_graph.py`, `sensitivity_graph_scaling.py`, `talk_figures.py` | `runs/sensitivity_graph_runs.csv`, `runs/graph_scaling_runs.csv` |
+| 34. Backup: Slow digging increases meshedness (midpoint) | `sweep_dig_time_fine.py`, `sweep_dig_time_by_D.py`, `talk_figures.py` | `runs/dig_time_fine_runs.csv`, `runs/dig_time_by_D_runs.csv` |
+| 35. Backup: Slow digging gives more faces for every N | `talk_figures.py` | `sweep/` |
+| 36. Backup: Loops let routes go round the nest | `new_metrics_check.py` (with `scan_analyze.py`), `talk_figures.py` | `runs/new_metrics_runs.csv`, `sweep/` |
+| 37. Backup: Closeness and clustering add little new | `new_metrics_check.py` (with `scan_analyze.py`) | `runs/new_metrics_runs.csv` |
+
+The other slides (1–2, 4–5, 10, 24–29) are text, or pictures from the cited sources.
 
 The model numbers on the calibration slide were measured by Ondrej with scikit-image 0.25; the other slides use
 0.26, which leaves out 1- and 2-cell soil pillars and so gives slightly different numbers.
