@@ -11,7 +11,7 @@ Output, in Results/sweep/:
   final_grids.bin              the final open-cell grid (cell_grid == air, nest included) of EVERY run,
                                bit-packed (np.packbits) and zlib-compressed, appended as runs finish.
                                The CSV columns grid_offset and grid_bytes locate each run's blob. Read one with:
-                                   from sensitivity_analysis_sweep_v2 import load_grid
+                                   from sensitivity_analysis_sweep import load_grid
                                    grid = load_grid("Results/sweep", row)    # row = a dict or pandas row, bool (size, size)
                                The step at which each cell was dug is not stored.
   sweep_config.json            the fixed settings, used to refuse resuming with different ones.

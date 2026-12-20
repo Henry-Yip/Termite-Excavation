@@ -1,9 +1,10 @@
 """Slide-sized figures for the results presentation, made from sweep results that are already saved.
 
-Reads Results/runs/sensitivity_volume.csv (sensitivity_volume.py), sweep_figures/network/sensitivity_graph.csv
-(sensitivity_graph.py), sweep_figures/dimension_sweep/sensitivity_dimension.csv (sensitivity_dimension.py) and the
-final grids of Pierre's sweep. Saves PNGs 1664 px wide (a 16:9 slide inside its margins) to sweep_figures/slides/.
-The network example runs Ondrej's graph_pipeline.py, so it needs opencv, sknw and scikit-image 0.26.
+Mostly shared helpers for talk_figures.py and model_figures.py (colours, typical runs, chart styles). Run on its
+own it draws the busy-end diagram of slide 17 (mechanism_strip) to sweep_figures/slides/mechanism.png; in the deck
+a teammate restyled it by hand with the round grains and termites of talk_figures.mechanism. The other functions
+drew figures for earlier drafts of the talk and need CSVs that are not kept in this repo.
+Saves PNGs 1664 px wide (a 16:9 slide inside its margins) to sweep_figures/slides/.
 """
 import csv
 import sys
@@ -1313,53 +1314,8 @@ def save_dimension(rows, path):
 
 def main():
     out.mkdir(parents=True, exist_ok=True)
-    graph = read(here / "sweep_figures" / "network" / "sensitivity_graph.csv")
-    sources = {m: graph for m in names}
-    sources["cells"] = read(here.parent / "Results" / "runs" / "sensitivity_volume.csv")
-    panels(sources, ["cells"], out / "cells.png")
-    panels(sources, ["num_cycles_faces"], out / "loops.png")
-    # One figure per finding.
-    for name, metrics in (("meshedness", ["meshedness_coefficient"]), ("chambers", ["num_chambers"]),
-                          ("chamber_area", ["total_chamber_area"]), ("chamber_size", ["avg_chamber_area"]),
-                          ("size", ["num_nodes", "num_edges"]), ("segments", ["avg_edge_length"]),
-                          ("degrees", ["degree_1_frac", "degree_3_frac"])):
-        panels(sources, metrics, out / f"{name}.png")
-    dig_time_curve(out / "dig_time.png")
-    scaling(out / "scaling.png")
-    # The storyline: dose-response, knockout, network fast vs slow, tuning, arena size.
-    mechanism_strip(out / "mechanism.png")
-    dimension_map(out / "dimension_map.png")
-    dimension_extremes(out / "dimension_extremes.png")
-    dimension_meaning(out / "dimension_meaning.png")
-    dose_response(out / "dose_response.png")
-    knockout(out / "knockout.png")
-    network_pair(out / "network_pair.png")
-    valency_examples(out / "valency_examples.png")   # backup slides, redone 2026-11-29
-    valency_distribution(out / "valency.png")   # needs Results/runs/max_valency_runs.csv (max_valency.py)
-    route_example(out / "route_example.png")
-    arena_pictures(out / "arena_pictures.png")
-    arena_meshedness(out / "arena_meshedness.png")
-    tuning(out / "tuning.png", (("num_cycles_faces", "Loops", 25, "{:g}"),
-                                ("meshedness_coefficient", "Meshedness", .2, "{:.2f}")))
-    tuning(out / "chamber_tuning.png", (("avg_chamber_area", "Mean chamber area (cells)", 14, "{:.1f}"),))
-    arena(out / "arena.png")
-    for dig in dig_times:   # big single pictures for fast vs slow
-        grid, cells, seed = typical_grid(dig, .9)
-        pixels = np.where(grid[..., None], palette[1], palette[0]).astype(np.uint8)
-        Image.fromarray(pixels).resize((600, 600), Image.NEAREST).save(out / f"tunnels_big_dig{dig}.png")
-    metrics, folds = effect_map(sources, out / "effects.png")
-    for m, row in zip(metrics, folds):
-        print(f"{m:24s}" + "  ".join(f"{f:5.2f}" for f in row))
-    cells, seed = network_example(out / "network_example.png")
-    print(f"network example: dig 1000, P 0.9, N 9, seed {seed}, {cells} cells")
-    dimension = read(here / "sweep_figures" / "dimension_sweep" / "sensitivity_dimension.csv")
-    dimension_fit(dimension, out / "dimension_fit.png")
-    for dig in dig_times:
-        d = [float(r["d"]) for r in dimension if int(r["dig_time"]) == dig]
-        print(f"dig {dig}: d from {min(d):.2f} to {max(d):.2f}")
-    for (dig, p), (cells, seed) in save_tunnels().items():
-        print(f"tunnels dig {dig}, P {p:g}: seed {seed}, {cells} cells")
-    print(f"Saved {out.relative_to(here)}/")
+    mechanism_strip(out / "mechanism.png")   # slide 17, before the hand restyle
+    print(f"Saved {out.relative_to(here)}/mechanism.png")
 
 
 if __name__ == "__main__":

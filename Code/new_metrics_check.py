@@ -4,10 +4,13 @@ Runs calculate_network_metrics from his scan_analyze.py (same get_graph as graph
 grid, the 47 dig times of sweep_dig_time_fine.py, 100 seeds each. For every measure, the share of its spread over
 all runs that meshedness and network size (log cells) already explain (R squared of a linear fit).
 
-Saves Results/runs/new_metrics_runs.csv and sweep_figures/dig_time/new_metrics.png.
+Saves Results/runs/new_metrics_runs.csv and sweep_figures/dig_time/new_metrics.png. With --sweep: the same measures
+on the saved runs of Pierre's sweep, and whether the busiest node is the nest and how many of the nest's tunnels end
+blind (slides 36 and 37), saved to Results/runs/new_metrics_sweep.csv.
 """
 import csv
 import importlib.util
+import sys
 from multiprocessing import Pool
 from pathlib import Path
 
@@ -97,6 +100,17 @@ def sweep():
         writer.writeheader()
         writer.writerows(runs)
     print(f"{len(runs)} saved runs, nest found in {sum(r['nest_found'] for r in runs)}")
+    # Slides 36 and 37: G = 100, N = 9, the paper's values, 100 seeds each
+    for dig in (1, 1000):
+        base = [r for r in runs if r["grid_size"] == "100" and r["n_ants"] == "9" and int(r["dig_time"]) == dig
+                and float(r["p_pass"]) == baseline["p_pass"]
+                and r["turn_weights"] == weights_text(baseline["turn_weights"])
+                and int(r["deposit_dist"]) == baseline["deposit_dist"]]
+        tunnels = np.array([r.get("nest_tunnels", np.nan) for r in base], float)
+        blind = tunnels * np.array([r.get("nest_to_dead_ends", np.nan) for r in base], float)
+        busiest = np.mean([r.get("busiest_is_nest", False) for r in base])
+        print(f"T = {dig}: the busiest node is the nest in {busiest:.0%} of {len(base)} runs; median "
+              f"{np.nanmedian(blind):.0f} of the nest's {np.nanmedian(tunnels):.0f} tunnels end blind")
 
 
 def main():
@@ -141,4 +155,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    sweep() if sys.argv[1:] == ["--sweep"] else main()

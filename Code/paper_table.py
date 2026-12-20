@@ -1,8 +1,8 @@
-"""The README's comparison with the paper's Fig. 5: medians of 1,000 runs for N = 3, 5, 7 and 9.
+"""Comparison with the paper's Fig. 5 (not on the final slides): medians of 1,000 runs for N = 3, 5, 7 and 9.
 
-Uses main.py's settings (paper's P, D and turn weights, dig time 960) and the same
-seeds as generate_cnn_data.py, so run s of N is its sample s. Prints the table rows and saves every run
-to Results/runs/paper_table.csv.
+Uses main.py's settings (paper's P, D and turn weights, dig time 960) and the same seeds as our CNN data
+script (not in this repo), so run s of N is its sample s. Prints the table rows and saves every run to
+Results/runs/paper_table.csv.
 """
 import argparse
 import csv

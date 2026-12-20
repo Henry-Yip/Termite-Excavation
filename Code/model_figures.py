@@ -1,8 +1,9 @@
 """Pictures for the title, model and observables slides (3, 6-9, 11-13).
 
 Same runs as the slides where we found them: the title (G = 300, N = 9, T = 100) and the four runs of slide 9
-(N = 5, T = 100) use main.py's seeds and match cell for cell. The rule diagrams and the pipeline steps are
-redrawn: the pipeline run on the slides came from an older model version, here it is the typical slow run.
+(N = 5, T = 100) use main.py's seeds and match cell for cell (in 5 animation frames the slide shows the termites
+a little earlier, see the README). The rule diagrams and the pipeline steps are redrawn: the pipeline run on the
+slides came from an older model version, here it is the typical slow run.
 Writes into sweep_figures/slides/.
 """
 import warnings
@@ -13,6 +14,7 @@ import matplotlib.pyplot as plt
 import networkx as nx
 import numpy as np
 import skimage as ski
+from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import Circle, ConnectionPatch, Ellipse, FancyArrowPatch, Rectangle
 from PIL import Image
 
@@ -43,7 +45,9 @@ def title(name):
     pixels[:] = np.array([52, 37, 26]) / 255
     pixels[grid] = tunnel
     t = dug[dug >= 0].astype(float)
-    pixels[dug >= 0] = matplotlib.colormaps["plasma"](.3 + .7 * (t - t.min()) / (t.max() - t.min()))[:, :3]
+    # purple to orange to pale yellow, read off the slide's picture (within 2 of 255 per channel)
+    dug_colors = LinearSegmentedColormap.from_list("dug", ["#9E51D7", "#F7733F", "#FEED80"])
+    pixels[dug >= 0] = dug_colors((t - t.min()) / (t.max() - t.min()))[:, :3]
     img = Image.fromarray((pixels[50:250] * 255).astype(np.uint8))
     img.resize((img.width * 6, img.height * 6), Image.NEAREST).save(out / name)
 
@@ -52,6 +56,7 @@ def animations():
     """Slide 9: the four runs, 3 pixels per cell, termites in main.py's colours."""
     flat = [v for color in palette for v in color]
     flat += [0] * (768 - len(flat))
+    runs = []
     for k in range(4):
         world = make_world()
         nest = world == air
@@ -66,8 +71,14 @@ def animations():
             image = Image.fromarray(pixels, mode="P").resize((300, 300), Image.NEAREST)
             image.putpalette(flat)
             frames.append(image)
-        frames[0].save(out / f"model_run{k + 1}.gif", save_all=True, append_images=frames[1:], duration=60, loop=0)
+        runs.append(frames)
         print(f"run {k + 1}: seed {seed_of(5) + k}, {steps:,} steps")
+    # 80 ms a frame, the last one held so all four end together, 2 s after the longest run
+    longest = max(len(frames) for frames in runs)
+    for k, frames in enumerate(runs):
+        hold = 80 * (longest - len(frames)) + 2080
+        frames[0].save(out / f"model_run{k + 1}.gif", save_all=True, append_images=frames[1:],
+                       duration=[80] * (len(frames) - 1) + [hold], loop=0)
 
 
 def grains(ax, cells):
@@ -87,12 +98,15 @@ def environment(name):
     fig, (left, right) = plt.subplots(1, 2, figsize=(9, 4.2))
     left.imshow(np.where(grid[..., None], tunnel, soil), interpolation="nearest")
     left.set_xticks([]); left.set_yticks([])
-    ys, xs = np.where(grid & ~make_world().astype(bool))
-    y0, x0 = ys[len(ys) // 3] - 6, xs[len(xs) // 3] - 6   # a bit of tunnel off the nest
-    left.add_patch(Rectangle((x0 - .5, y0 - .5), 12, 12, fill=False, color="black", linewidth=1))
+    y0, x0 = 59, 43   # the slide's zoom: a loop just below the nest
+    left.add_patch(Rectangle((x0 - .5, y0 - .5), 12, 12, fill=False, color="black", linewidth=1.5))
     grains(right, grid[y0:y0 + 12, x0:x0 + 12])
+    for ax in (left, right):   # black frames as on the slide
+        for side in ax.spines.values():
+            side.set_color("black")
+            side.set_linewidth(1.5)
     for (xa, ya), (xb, yb) in [((x0 + 11.5, y0 - .5), (-.5, -.5)), ((x0 + 11.5, y0 + 11.5), (-.5, 11.5))]:
-        fig.add_artist(ConnectionPatch((xa, ya), (xb, yb), "data", "data", axesA=left, axesB=right, linewidth=.8))
+        fig.add_artist(ConnectionPatch((xa, ya), (xb, yb), "data", "data", axesA=left, axesB=right, linewidth=1.5))
     fig.tight_layout(w_pad=4)
     fig.savefig(out / name, dpi=200)
     plt.close(fig)

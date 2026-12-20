@@ -96,12 +96,12 @@ def main():
     p_turn = (1-args.passing)/2
     dig_time = 960 # The paper doesn't give this, we picked it by comparing with its Fig. 5.
 
-    for folder in ("figures", "animations", "results"):
+    for folder in ("figures", "animations"):
         (here / folder).mkdir(exist_ok=True)
     populations = [args.ants] if args.ants else [3, 5, 7, 9]
     results = []
     for n in populations:
-        # Same seeds as generate_cnn_data.py, so run N here is its sample 0.
+        # Same seeds as our CNN data script (not in this repo), so run N here is its sample 0.
         sim_args = (n, turn_weights, p_turn, args.passing, args.deposit, dig_time)
         world, dug_at, piles, steps, frame_steps, frame_ants = simulate(
             make_world(), args.steps, args.seed + n * 100000, sim_args,
