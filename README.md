@@ -23,6 +23,7 @@ T, shapes the tunnel network: the slower termites dig, the more meshed their tun
 | `graph_pipeline.py`, `scan_analyze.py` | Ondrej's network pipeline: tunnels to a graph, then faces, meshedness, chambers, degrees and more |
 | `sweep_*.py`, `sensitivity_graph*.py`, `sensitivity_chambers.py`, `max_valency.py`, `new_metrics_check.py`, `paper_table.py`, `trap_experiment.py` | The experiments; each writes one CSV in `Results/runs/` |
 | `calibration_table.py` | The model numbers on the calibration slide, from Ondrej's network measures |
+| `validation/validate.py` | Ondrej's check against real nests: the two tunnel pictures edited by hand, their network measures next to the model's |
 | `model_figures.py` | The pictures of the title, model and observables slides |
 | `talk_figures.py`, `slide_figures.py`, `knockout_animation.py`, `presentation_builder/` | The charts, pictures and animations, and the deck built from them |
 
@@ -39,7 +40,7 @@ Slide numbers and titles as in `Slides/Termite_Presentation.pptx`.
 | 9. Model: Simulation | `model_figures.py` | none, it reruns the runs |
 | 11. Observables: Analysis pipeline | `model_figures.py` (with `scan_analyze.py`) | none, it reruns the run |
 | 12–13. Observables: What are the metrics? | `model_figures.py` | example graph and formulas |
-| 14. Observables: A calibration problem (model column) | `calibration_table.py` | `sweep_more_grids/network_metrics.csv` |
+| 14. Observables: A calibration problem | `calibration_table.py` (model column), `validation/validate.py` (both columns) | `sweep_more_grids/network_metrics.csv`, the two pictures in `Code/validation/` |
 | 15. Results: Dig time | `talk_figures.py`, `presentation_builder/build_thumbnails.py` | `sweep/`, the typical run of 100 |
 | 16. Results: Simplest setting | `trap_experiment.py` | `runs/trap_runs.csv` |
 | 17. Results: Digs beside busy ends (diagram) | `talk_figures.py` | diagram of the model rule |
@@ -67,7 +68,11 @@ The model numbers on the calibration slide were measured by Ondrej with scikit-i
 simulation slide (N = 5, T = 100); they match the slides cell for cell. The rule diagrams and the pipeline steps
 are redrawn: the pipeline run on the slides came from an older model version, here it is the typical slow run.
 
-Not in the repo yet: the real-nest numbers on the calibration slide, measured on images edited by hand.
+The real nests on the calibration slide are Fig. 1 of Su et al. 2004 [17] (`validation/paper_image_I.png`) and
+Fig. 7 of Seo et al. 2018 [11] (`validation/paper_image_II.png`, the picture on the slide), both edited by hand.
+`validate.py` gives meshedness 0.124 ± 0.0003, max betweenness 0.64 ± 0.04 and degree assortativity 0.030 ± 0.001
+(mean of the two ± half their difference), with scikit-image 0.25 or 0.26 alike. The slide shows 0.13 ± 0.002,
+0.63 ± 0.04 and 0.02 ± 0.01, slightly different; the model column is the same both ways.
 
 ## Reproduce
 
@@ -77,11 +82,13 @@ sh Code/presentation_builder/reproduce_results_deck.sh          # figures, deck 
 sh Code/presentation_builder/reproduce_results_deck.sh --data   # also reruns every experiment first (many hours)
 ```
 
-The deck build needs Node with npm, and LibreOffice (`soffice`) for the PDF; it writes the deck into `Slides/`.
+The deck build needs Node with npm, and LibreOffice (`soffice`) for the PDF. It writes
+`Slides/Presentation_Results_Ants_Digging.pptx`, a script-built deck of the results slides; the talk we gave,
+`Slides/Termite_Presentation.pptx`, was put together by hand from the same pictures and is not touched.
 Pierre's sweep itself is rerun with `python Code/sensitivity_analysis_sweep.py` (several hours). Every run is
 seeded, so the results come out the same.
 
 ## Licence
 
-The code and results are under the MIT licence (`LICENSE`). Pictures in the slides taken from other sources keep
-their own licences, given in each caption.
+The code and results are under the MIT licence (`LICENSE`). Pictures in the slides and in `Code/validation/`
+taken from other sources keep their own licences, given in each caption and above.

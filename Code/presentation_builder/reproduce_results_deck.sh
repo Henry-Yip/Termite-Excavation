@@ -3,7 +3,9 @@
 #   sh Code/presentation_builder/reproduce_results_deck.sh          figures, deck, PDF from the saved results
 #   sh Code/presentation_builder/reproduce_results_deck.sh --data   also reruns every sweep behind them first
 # Needs the packages in Code/requirements.txt, Node with npm, and LibreOffice (soffice) for the PDF.
-# Writes Slides/Presentation_Results_Ants_Digging.pptx and .pdf.
+# Writes Slides/Presentation_Results_Ants_Digging.pptx and .pdf, a script-built deck of the results slides;
+# the talk we gave, Slides/Termite_Presentation.pptx, was put together by hand from the same pictures and
+# is left as it is.
 set -e
 cd "$(dirname "$0")/../.."
 PY=${PYTHON:-python3}
@@ -26,6 +28,9 @@ fi
 $PY Code/trap_experiment.py              # two trapped termites: animations and Results/runs/trap_runs.csv
 $PY Code/knockout_animation.py           # knockout animation
 $PY Code/talk_figures.py                 # every chart and picture of the talk
+$PY Code/model_figures.py                # title, model and observables pictures
+$PY Code/calibration_table.py            # calibration slide, model column
+$PY Code/validation/validate.py          # calibration slide, real nests against the model
 $PY Code/presentation_builder/build_thumbnails.py
 
 cd Code/presentation_builder
