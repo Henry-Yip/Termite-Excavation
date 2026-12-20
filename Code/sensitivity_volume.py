@@ -39,7 +39,7 @@ key = [("P", "chance a termite squeezes past another one it meets, so 0.5 = half
        ("N", "number of termites."),
        ("Grid", "100 x 100 to 300 x 300 cells, nest in the middle. A run stops when a tunnel reaches the edge."),
        ("Dig time", "steps to dig one cell. The paper doesn't give it, main.py uses 960.")]
-# Pierre's saved sweep also has runs with the 30% blocked-dig rule (p_dig_blocked = 0.3). Only runs without it are used.
+# The saved sweep also has runs with the 30% blocked-dig rule (p_dig_blocked = 0.3). Only runs without it are used.
 blocked = 0.0
 
 

@@ -11,7 +11,7 @@ cd "$(dirname "$0")/../.."
 PY=${PYTHON:-python3}
 
 if [ "$1" = "--data" ]; then
-  # Pierre's sweep, Results/sweep/, is in the repo; rerun it with
+  # The main sweep, Results/sweep/, is in the repo; rerun it with
   # $PY Code/sensitivity_analysis_sweep.py --out <new folder> (several hours; into Results/sweep/ it only resumes).
   # These four only replot when their CSV is there, so remove it to rerun them.
   rm -f Results/runs/dig_time_fine_runs.csv Results/runs/dig_time_by_D_runs.csv Results/runs/max_valency_runs.csv \
@@ -23,7 +23,7 @@ if [ "$1" = "--data" ]; then
   $PY Code/sweep_busy_forks.py           # Results/runs/busy_forks_runs.csv: knockout numbers
   $PY Code/max_valency.py                # Results/runs/max_valency_runs.csv: nest degree
   $PY Code/sensitivity_chambers.py       # Results/runs/chamber_sizes_runs.csv: nest area
-  $PY Code/new_metrics_check.py          # Results/runs/new_metrics_runs.csv: Ondrej's scan_analyze.py measures
+  $PY Code/new_metrics_check.py          # Results/runs/new_metrics_runs.csv: scan_analyze.py measures
   $PY Code/new_metrics_check.py --sweep  # Results/runs/new_metrics_sweep.csv: busiest node, nest tunnels
   $PY Code/sensitivity_graph_scaling.py  # Results/runs/graph_scaling_runs.csv: meshedness against grid size
   $PY Code/paper_table.py                # Results/runs/paper_table.csv: comparison with the paper's Fig. 5

@@ -10,5 +10,5 @@ after `pip install -r Code/requirements.txt`.
 
 The charts come from `Code/talk_figures.py`, the animations from `Code/trap_experiment.py` and
 `Code/knockout_animation.py`. `static/` and `node_modules/` are made by the build and not kept in git.
-The network measures use Ondrej's `graph_pipeline.py` (and his `scan_analyze.py` for closeness,
+The network measures use `graph_pipeline.py` (and `scan_analyze.py` for closeness,
 betweenness, assortativity and clustering).

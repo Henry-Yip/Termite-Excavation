@@ -738,7 +738,7 @@ def compare_example_to_baseline(
 if __name__ == "__main__":
     import os
     os.chdir(here)  # the pictures sit next to this file, the graphs are saved here too
-    csv_file = here.parent.parent / "Results" / "sweep_more_grids" / "network_metrics.csv"  # same file as his sensitivity_summary.csv
+    csv_file = here.parent.parent / "Results" / "sweep_more_grids" / "network_metrics.csv"  # was sensitivity_summary.csv
 
     # Replace with the dict returned by calculate_network_metrics(example_graph)
     metrics=[]

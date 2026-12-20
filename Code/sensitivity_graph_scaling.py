@@ -1,7 +1,7 @@
-"""Ondrej's graph_pipeline.py on the paper's-values runs of all nine grid sizes (100 to 300).
+"""graph_pipeline.py on the paper's-values runs of all nine grid sizes (100 to 300).
 
 Checks whether the network looks the same, only bigger, as the arena grows: segment length, loops and chambers per
-cell dug against the distance from the nest to the edge. Uses Pierre's sweep (100, 200, 300) and our extra sweep
+cell dug against the distance from the nest to the edge. Uses the main sweep (100, 200, 300) and our extra sweep
 (125 to 275), N = 3, 9 and 15, dig time 1 and 1000, 100 seeds each, runs that reached the edge.
 
 Saves Results/runs/graph_scaling_runs.csv and sweep_figures/dig_time/graph_scaling_summary.csv.

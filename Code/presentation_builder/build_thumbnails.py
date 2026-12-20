@@ -70,7 +70,7 @@ def fast_slow(out):
 
 
 def crop_animation(name, box, out):
-    # the trap animations without their title and counter rows, as the teammate cropped them
+    # the trap animations without their title and counter rows, as cropped on the slides
     im = Image.open(SRC / name)
     frames, durations = [], []
     for frame in ImageSequence.Iterator(im):

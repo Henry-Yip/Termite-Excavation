@@ -4,7 +4,7 @@
 turn weights and D, 300 seeds each, on the 100, 200 and 300 grids. A real jump would get sharper on bigger grids,
 and the seeds would spread out or split into two groups near it.
 
-Saves Results/runs/dig_time_fine_runs.csv. Seeds as in Pierre's sweep, so grid 100 seeds 0-99 at the 7 old dig times
+Saves Results/runs/dig_time_fine_runs.csv. Seeds as in the main sweep, so grid 100 seeds 0-99 at the 7 old dig times
 must give back Results/runs/dig_time_runs.csv, which is checked.
 """
 import csv

@@ -12,19 +12,19 @@ T, shapes the tunnel network: the slower termites dig, the more meshed their tun
 | `Slides/` | The slides of our talk (`Termite_Presentation.pptx`) |
 | `Code/` | The model, the experiments, the network pipeline and the scripts that build the slides |
 | `Results/runs/` | Raw results, one row per run |
-| `Results/sweep/`, `Results/sweep_more_grids/` | Pierre's sweep: every final grid (`final_grids.bin`), one row per run (`sensitivity_summary.csv`) and the settings; `sweep_more_grids` adds the grid sizes 125 to 275, and `network_metrics.csv` has Ondrej's network measures of those runs |
+| `Results/sweep/`, `Results/sweep_more_grids/` | The main sweep: every final grid (`final_grids.bin`), one row per run (`sensitivity_summary.csv`) and the settings; `sweep_more_grids` adds the grid sizes 125 to 275, and `network_metrics.csv` has the network measures of those runs |
 
 ## Code
 
 | File | What it does |
 |---|---|
 | `ant_rules.py`, `helpers.py`, `main.py` | The model (numba): moving, turning, passing, digging and depositing grains |
-| `sensitivity_analysis_sweep.py` | Pierre's sweep over passing, turning and deposit distance, 100 seeds per setting |
-| `sensitivity_volume.py` | Cells dug in each run of Pierre's sweep, and the chart styles the other scripts share |
-| `graph_pipeline.py`, `scan_analyze.py` | Ondrej's network pipeline: tunnels to a graph, then faces, meshedness, chambers, degrees and more |
+| `sensitivity_analysis_sweep.py` | The main sweep over passing, turning and deposit distance, 100 seeds per setting |
+| `sensitivity_volume.py` | Cells dug in each run of the main sweep, and the chart styles the other scripts share |
+| `graph_pipeline.py`, `scan_analyze.py` | The network pipeline: tunnels to a graph, then faces, meshedness, chambers, degrees and more |
 | `sweep_*.py`, `sensitivity_graph*.py`, `sensitivity_chambers.py`, `max_valency.py`, `new_metrics_check.py`, `paper_table.py`, `trap_experiment.py` | The experiments; each writes a CSV in `Results/runs/` |
-| `calibration_table.py` | The model numbers on the calibration slide, from Ondrej's network measures |
-| `validation/validate.py` | Ondrej's check against real nests: the two tunnel pictures edited by hand, their network measures next to the model's |
+| `calibration_table.py` | The model numbers on the calibration slide, from the network measures in `Results/sweep_more_grids/` |
+| `validation/validate.py` | The check against real nests: the two tunnel pictures edited by hand, their network measures next to the model's |
 | `model_figures.py` | The pictures of the title, model and observables slides |
 | `talk_figures.py`, `knockout_animation.py`, `presentation_builder/` | The charts, pictures and animations, and the deck built from them |
 | `slide_figures.py` | Shared helpers (colours, typical runs); run on its own it draws the busy-end diagram of slide 17 |
@@ -65,7 +65,7 @@ Slide numbers and titles as in `Slides/Termite_Presentation.pptx`.
 
 The other slides (1–2, 4–5, 10, 26–29) are text, or pictures from the cited sources.
 
-A teammate touched up some pictures by hand after they were made, so these are close but not pixel for pixel:
+Some pictures were touched up by hand after they were made, so these are close but not pixel for pixel:
 the slide 17 diagram (the wording and size of `slide_figures.py`'s, the round grains and termites of
 `talk_figures.py`'s, framed panels), and the termites in the slide 16 animations and the small
 pictures of slides 24, 25 and 30 (a more detailed termite instead of our simple one); the runs, cells and
@@ -73,8 +73,8 @@ layout are the same. Slide 23's pictures are ours scaled up 3 times, slide 35's 
 faces picture on slide 30 is an older copy that still shows a few 2-cell soil pillars (scikit-image 0.25; the
 same picture on slide 20 is current). All the other pictures of slides 15 to 37 come out of the scripts exactly.
 
-The model numbers on the calibration slide were measured by Ondrej with scikit-image 0.25; the other slides use
-0.26, which leaves out 1- and 2-cell soil pillars and so gives slightly different numbers.
+The model numbers on the calibration slide were measured with scikit-image 0.25; the other slides use 0.26,
+which leaves out 1- and 2-cell soil pillars and so gives slightly different numbers.
 
 `model_figures.py` reruns the same runs as the title picture (G = 300, N = 9, T = 100), the environment slide
 (run 1, same zoom) and the four runs of the simulation slide (N = 5, T = 100); they match the slides cell for
@@ -102,7 +102,7 @@ sh Code/presentation_builder/reproduce_results_deck.sh --data   # also reruns ev
 The deck build needs Node with npm, and LibreOffice (`soffice`) for the PDF. It writes
 `Slides/Presentation_Results_Ants_Digging.pptx`, a script-built deck of the results slides; the talk we gave,
 `Slides/Termite_Presentation.pptx`, was put together by hand from the same pictures and is not touched.
-Pierre's sweep itself is rerun with `python Code/sensitivity_analysis_sweep.py --out <new folder>` (several
+The main sweep itself is rerun with `python Code/sensitivity_analysis_sweep.py --out <new folder>` (several
 hours; into `Results/sweep/` it only resumes, and finds every run done). Every run is seeded, so the results come
 out the same (the rows may come in another order).
 

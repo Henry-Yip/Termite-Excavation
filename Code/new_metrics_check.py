@@ -1,11 +1,11 @@
-"""Do Ondrej's new network measures (closeness, betweenness, assortativity, clustering) say more than meshedness?
+"""Do the new network measures (closeness, betweenness, assortativity, clustering) say more than meshedness?
 
-Runs calculate_network_metrics from his scan_analyze.py (same get_graph as graph_pipeline.py) on N = 9, 100 x 100
+Runs calculate_network_metrics from scan_analyze.py (same get_graph as graph_pipeline.py) on N = 9, 100 x 100
 grid, the 47 dig times of sweep_dig_time_fine.py, 100 seeds each. For every measure, the share of its spread over
 all runs that meshedness and network size (log cells) already explain (R squared of a linear fit).
 
 Saves Results/runs/new_metrics_runs.csv and sweep_figures/dig_time/new_metrics.png. With --sweep: the same measures
-on the saved runs of Pierre's sweep, and whether the busiest node is the nest and how many of the nest's tunnels end
+on the saved runs of the main sweep, and whether the busiest node is the nest and how many of the nest's tunnels end
 blind (slides 36 and 37), saved to Results/runs/new_metrics_sweep.csv.
 """
 import csv
@@ -20,10 +20,10 @@ from ant_rules import simulate_light
 from helpers import air, count_cells
 from sweep_dig_time_fine import base_seed, baseline, dig_times, here, max_steps, n_ants, p_turn_of, world_template
 
-ondrej_file = here / "scan_analyze.py"   # Ondrej's, next to this file
+scan_file = here / "scan_analyze.py"   # next to this file
 grid_size, seeds = 100, 100
 runs_file = here.parent / "Results" / "runs" / "new_metrics_runs.csv"
-# His key, readable name
+# scan_analyze's key, readable name
 new = [("max_closeness_centrality", "Max closeness"), ("avg_closeness_centrality", "Mean closeness"),
        ("max_betweenness_centrality", "Max betweenness"), ("avg_betweenness_centrality", "Mean betweenness"),
        ("degree_assortativity", "Degree assortativity"), ("avg_clustering_coefficient", "Mean clustering"),
@@ -31,7 +31,7 @@ new = [("max_closeness_centrality", "Max closeness"), ("avg_closeness_centrality
 
 
 def load():
-    spec = importlib.util.spec_from_file_location("scan_analyze", ondrej_file)
+    spec = importlib.util.spec_from_file_location("scan_analyze", scan_file)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -54,7 +54,7 @@ def run(job):
 
 
 def sweep_run(row):
-    """His measures on one saved run of Pierre's sweep, plus two checks of what they mean: is the busiest node
+    """The measures on one saved run of the main sweep, plus two checks of what they mean: is the busiest node
     the nest, and how many of the nest's tunnels lead to a dead end."""
     import networkx as nx
     from sensitivity_analysis_sweep import load_grid
@@ -66,7 +66,7 @@ def sweep_run(row):
     size = int(row["grid_size"])
     nest_id = chambers[size, size]   # chamber label at the middle of the expanded image
     nest = [n for n, d in g.nodes(data=True) if nest_id and d.get("chamber_id") == nest_id]
-    # His simple graph again, for the node behind max_betweenness_centrality
+    # The simple graph again, for the node behind max_betweenness_centrality
     s = nx.Graph()
     s.add_nodes_from(g.nodes())
     for u, v, d in g.edges(data=True):
@@ -146,7 +146,7 @@ def main():
               f"R2 {r2:.2f}  r(meshedness) {r_mesh:+.2f}  r(log cells) {r_size:+.2f}  nan {int((~ok).sum())}")
     for ax in axes[1]:
         ax.set_xlabel("Dig time (steps per cell)")
-    fig.suptitle("Ondrej's new measures against dig time: 100 x 100 grid, N = 9, median and middle half of 100 seeds",
+    fig.suptitle("New measures against dig time: 100 x 100 grid, N = 9, median and middle half of 100 seeds",
                  fontsize=13)
     fig.tight_layout()
     out = here / "sweep_figures" / "dig_time" / "new_metrics.png"

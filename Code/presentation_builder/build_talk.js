@@ -1,4 +1,4 @@
-// Results part of the merged talk, following the teammate's restructured version (2026-11-29): their order,
+// Results part of the merged talk, following the restructured version of the talk (2026-11-29): its order,
 // "4. Results: ..." titles, short text, T / G notation. On top: faces/degree terms, redrawn figures, outline,
 // summary and limitations cards. Replaces build_deck.js for this talk.
 const path = require("path");
@@ -70,7 +70,7 @@ function bullets(items, opts = {}) {
 }
 
 function kicker(s, text) {
-  // the merged talk's section label above the statement title, as the teammate had it
+  // the merged talk's section label above the statement title, as in the restructured talk
   s.addText(text, { x: 0.9, y: 0.2, w: 11.53, h: 0.34, fontSize: 16, color: C.accent1, valign: "bottom",
                     isTextBox: true });
 }
@@ -108,7 +108,7 @@ function caption(s, text, x, y, w) {
   s.addText(text, { x, y, w, h: 0.4, fontSize: 14, color: "595959", align: "center", isTextBox: true });
 }
 
-// The teammate's arrow bullet (Wingdings in their file)
+// The restructured talk's arrow bullet (Wingdings in its file)
 const ARROW = { bullet: { characterCode: "27A2" } };
 
 function lines(items, size = 22) {
@@ -130,7 +130,7 @@ function textBox(s, items, x, y, w, h, gap = 6) {
 const MEAN = "Line = mean, band = 1 standard deviation either side";
 const STILL = process.env.STATIC;
 
-// Outline, in the teammate's order
+// Outline, in the restructured talk's order
 {
   const s = slide("Outline", "",
     "What this part covers, in order. Dig time T is the number of steps a termite needs to dig one cell: 1 is " +

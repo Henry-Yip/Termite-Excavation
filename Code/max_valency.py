@@ -1,6 +1,6 @@
-"""Pierre's maximum valency: the most tunnels that meet at one node, with the nest left out.
+"""Maximum valency: the most tunnels that meet at one node, with the nest left out.
 
-Valency = degree, counted the way calculate_network_metrics counts it (graph.degree on Ondrej's multigraph, so a
+Valency = degree, counted the way calculate_network_metrics counts it (graph.degree on get_graph's multigraph, so a
 self-loop counts twice). The nest is the chamber at the centre (chamber id at the middle of get_graph's expanded
 chamber map), found as in new_metrics_check.py. Every saved run of the main sweep (grids 100, 200, 300, the 78
 settings, 100 seeds, runs that reached the edge), like sensitivity_graph.py.
@@ -84,6 +84,7 @@ def main():
     print(f"{len(runs):,} runs, nest found as one node in {sum(r['nest_nodes'] == 1 for r in runs):,}")
 
     table = summarize(runs, [m for m, _ in metrics])
+    out.mkdir(parents=True, exist_ok=True)
     with open(out / "max_valency.csv", "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(table[0]))
         writer.writeheader()

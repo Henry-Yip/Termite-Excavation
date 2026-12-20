@@ -1,4 +1,4 @@
-"""Does the middle of the meshedness rise with dig time move with the deposit distance D? (Ondrej's question)
+"""Does the middle of the meshedness rise with dig time move with the deposit distance D?
 
 Carrying soil away takes D steps out and some back, so if crowding at tunnel ends starts once digging takes as long
 as that trip, the middle should move with D. 24 dig times from 1 to 10,000 (every other one of

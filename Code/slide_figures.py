@@ -2,7 +2,7 @@
 
 Mostly shared helpers for talk_figures.py and model_figures.py (colours, typical runs, chart styles). Run on its
 own it draws the busy-end diagram of slide 17 (mechanism_strip) to sweep_figures/slides/mechanism.png; in the deck
-a teammate restyled it by hand with the round grains and termites of talk_figures.mechanism. The other functions
+it was restyled by hand with the round grains and termites of talk_figures.mechanism. The other functions
 drew figures for earlier drafts of the talk and need CSVs that are not kept in this repo.
 Saves PNGs 1664 px wide (a 16:9 slide inside its margins) to sweep_figures/slides/.
 """
@@ -370,7 +370,7 @@ def knockout(path):
 
 
 def network_pair(path):
-    """Ondrej's graph of a typical fast and a typical slow run, N = 9, paper's values."""
+    """The pipeline's graph of a typical fast and a typical slow run, N = 9, paper's values."""
     sys.path.insert(0, str(here.parent))   # graph_pipeline.py is next to this file here (repo root on GitLab)
     warnings.filterwarnings("ignore", message="Parameter `min_size` is deprecated")
     warnings.filterwarnings("ignore", message="Only one label was provided")
@@ -609,7 +609,7 @@ def arena_meshedness(path):
 
 def route_example(path, pairs=((14, 12), (45, 50)), half=32):
     """Backup: a real example of why slow digging spreads the routes. Slide 9's typical fast and slow runs, drawn
-    like slide 4, with the shortest route (by tunnel length, Ondrej's simple graph) between two nodes A and B on
+    like slide 4, with the shortest route (by tunnel length, on the simple graph) between two nodes A and B on
     opposite sides of the nest: through the nest in the fast run, round it along a loop in the slow run. Node ids
     picked from the pairs at least 120 degrees apart round the nest, 12 to 35 cells out. Right: the busiest node's
     share of routes against dig time (max_betweenness_centrality, 100 seeds)."""
@@ -668,7 +668,7 @@ def route_example(path, pairs=((14, 12), (45, 50)), half=32):
 
 
 def routes_simple(path):
-    """Backup: the busiest node's share of shortest routes (Ondrej's max_betweenness_centrality) against dig time,
+    """Backup: the busiest node's share of shortest routes (max_betweenness_centrality) against dig time,
     N = 9, paper's values, median and middle half of 100 seeds."""
     from new_metrics_check import runs_file
     blue = "#1A5BB0"
@@ -811,7 +811,7 @@ def valency_distribution(path):
 
 
 def routes(path):
-    """Ondrej's betweenness and degree assortativity (scan_analyze.py): slide 9's two typical runs with each node's
+    """Betweenness and degree assortativity (scan_analyze.py): slide 9's two typical runs with each node's
     dot area = its share of shortest routes, and both measures against dig time (N = 9, paper's values, 100 seeds)."""
     from new_metrics_check import load, runs_file
     sa = load()
@@ -822,7 +822,7 @@ def routes(path):
         ax = fig.add_subplot(rows[0, k])
         grid, cells, seed = typical_grid(dig, .9)
         graph, _, chambers = sa.get_graph((~grid).astype(np.uint8), SUPER_PIXEL_SIZE=2)
-        # His simple graph, for the per-node values behind max_betweenness_centrality
+        # The simple graph, for the per-node values behind max_betweenness_centrality
         simple = nx.Graph()
         simple.add_nodes_from(graph.nodes())
         for u, v, data in graph.edges(data=True):
@@ -881,7 +881,7 @@ def routes(path):
 
 
 def tuning(path, shown=(("num_cycles_faces", "Loops", 25, "{:g}"),)):
-    """His metrics (a row each, loops by default) against P, turning and D, slow digging, N = 9, one line each.
+    """Pipeline metrics (a row each, loops by default) against P, turning and D, slow digging, N = 9, one line each.
     The five swept values sit evenly spaced, the paper's value is marked under its tick, both ends are labelled."""
     from matplotlib.patches import Patch
     rows = read(here / "sweep_figures" / "network" / "sensitivity_graph.csv")
@@ -1227,7 +1227,7 @@ def save_tunnels():
 
 
 def network_example(path):
-    """A typical slow-digging run next to the graph Ondrej's get_graph makes of it."""
+    """A typical slow-digging run next to the graph get_graph makes of it."""
     sys.path.insert(0, str(here.parent))   # graph_pipeline.py is next to this file here (repo root on GitLab)
     warnings.filterwarnings("ignore", message="Parameter `min_size` is deprecated")
     warnings.filterwarnings("ignore", message="Only one label was provided")

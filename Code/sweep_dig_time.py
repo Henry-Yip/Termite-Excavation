@@ -1,8 +1,8 @@
 """Dig time between the sweep's two values: 1, 3, 10, 30, 100, 300 and 1000 steps per cell.
 
-100 x 100 grid, N = 3, 9 and 15, the paper's P, turn weights and D, 100 seeds each, with the same seeds as
-Pierre's sweep (so dig time 1 and 1000 must give his saved grids back, which is checked). Each run also counts why
-every cell was dug (simulate_light's dig_counts) and goes through Ondrej's graph_pipeline.py.
+100 x 100 grid, N = 3, 9 and 15, the paper's P, turn weights and D, 100 seeds each, with the same seeds as the
+main sweep (so dig time 1 and 1000 must give its saved grids back, which is checked). Each run also counts why
+every cell was dug (simulate_light's dig_counts) and goes through graph_pipeline.py.
 
 Saves Results/runs/dig_time_runs.csv (every run) and sweep_figures/dig_time/dig_time_summary.csv (medians and
 quartiles). Needs opencv, sknw and scikit-image 0.26 for graph_pipeline.
@@ -56,7 +56,7 @@ def main():
     with Pool() as pool:
         results = pool.map(run, jobs, chunksize=4)
     runs = [r for r, _ in results]
-    # Same seeds as Pierre's sweep: dig time 1 and 1000 must come out the same.
+    # Same seeds as the main sweep: dig time 1 and 1000 must come out the same.
     with open(folder / "sensitivity_summary.csv", newline="") as f:
         saved = {(int(r["n_ants"]), int(r["dig_time"]), int(r["seed"])): r for r in csv.DictReader(f)
                  if int(r["grid_size"]) == grid_size and float(r["p_dig_blocked"]) == 0
@@ -64,7 +64,7 @@ def main():
                  and r["turn_weights"] == weights_text(baseline["turn_weights"])}
     checked = [np.array_equal(grid, load_grid(folder, saved[(r["n_ants"], r["dig_time"], r["seed"])]))
                for r, grid in results if r["dig_time"] in (1, 1000)]
-    print(f"{sum(checked)} of {len(checked)} runs at dig time 1 and 1000 match Pierre's saved grids")
+    print(f"{sum(checked)} of {len(checked)} runs at dig time 1 and 1000 match the main sweep's saved grids")
     (here.parent / "Results" / "runs").mkdir(exist_ok=True)
     with open(here.parent / "Results" / "runs" / "dig_time_runs.csv", "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(runs[0]))

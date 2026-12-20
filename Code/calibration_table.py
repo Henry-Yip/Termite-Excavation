@@ -1,8 +1,8 @@
 """Model column of the calibration slide: mean and SD of three network measures over 1,800 runs.
 
-Reads Ondrej's measures of the more-grids sweep (scan_analyze.py, made with scikit-image 0.25) from
+Reads the network measures of the more-grids sweep (scan_analyze.py, made with scikit-image 0.25) from
 Results/sweep_more_grids/network_metrics.csv. Paper's values, slow digging (T = 1000), N = 3, 9 and 15,
-grid sizes 125, 150, 175, 225, 250 and 275 (no 200 in his file), 100 seeds each.
+grid sizes 125, 150, 175, 225, 250 and 275 (no 200 in that file), 100 seeds each.
 """
 from pathlib import Path
 

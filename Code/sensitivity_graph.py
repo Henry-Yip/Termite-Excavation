@@ -1,6 +1,6 @@
-"""Shape of the tunnel network at the end of each sweep run, measured with Ondrej's graph_pipeline.py.
+"""Shape of the tunnel network at the end of each sweep run, measured with graph_pipeline.py.
 
-Uses the final grids of Pierre's sweep (100, 200, 300, and 125 to 275 every 25 from Results/sweep_more_grids/),
+Uses the final grids of the main sweep (100, 200, 300, and 125 to 275 every 25 from Results/sweep_more_grids/),
 without the runs that used the since-deleted blocked-dig rule, and only runs that reached the edge. Each grid goes through get_graph and calculate_network_metrics as they are in the repo
 root, and every number plotted is one calculate_network_metrics returns, under its own name.
 
@@ -153,7 +153,7 @@ def save_figure(by_key, rows, g, dig, what, path):
     fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(.5, 1 - .5 / height), ncol=4, frameon=False,
                fontsize=9)
     fig.tight_layout(rect=(0, (key_h + .35) / height, .97, 1 - .85 / height))
-    # Key: his names in one column, what they mean in the next. Wider gap than add_key, the names are long.
+    # Key: the pipeline's names in one column, what they mean in the next. Wider gap than add_key, the names are long.
     fig.text(.06, key_h / height, "\n".join(m for m, _ in rows), va="top", fontsize=8, color=ink, fontweight="bold",
              linespacing=1.6)
     fig.text(.06 + 1.6 / 11, key_h / height, "\n".join(t for _, t in rows), va="top", fontsize=8, color=ink_soft,

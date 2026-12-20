@@ -1,6 +1,6 @@
-"""Chamber sizes in Pierre's sweep, one chamber at a time, from Ondrej's graph_pipeline.get_graph.
+"""Chamber sizes in the main sweep, one chamber at a time, from graph_pipeline.get_graph.
 
-A chamber is his: open area still open after the soil grows by one cell (a cross), so at least 3 cells across,
+A get_graph chamber: open area still open after the soil grows by one cell (a cross), so at least 3 cells across,
 with its area counted on what is left. Tunnels are 1 cell wide, so two tunnels crossing already give a 1-cell
 chamber. The nest is always one of them, so it is kept apart here. calculate_network_metrics only counts chambers
 that have a node, the per-run columns say how many have none.
@@ -36,7 +36,7 @@ warnings.filterwarnings("ignore", message="Only one label was provided")
 
 out = here / "sweep_figures" / "chambers"
 paper = {k: as_column(k, v) for k, v in baseline.items()}
-# Size classes in cells (his area, 1 cell in from the walls). 1 = two tunnels crossing.
+# Size classes in cells (get_graph's area, 1 cell in from the walls). 1 = two tunnels crossing.
 classes = [("1", 1, 1), ("2-3", 2, 3), ("4-9", 4, 9), ("10+", 10, 10 ** 9)]
 fast, slow = dig_time_axs
 dig_colors = {fast: "#c3c2b7", slow: "#d4622a"}   # grey = fast, orange = slow
@@ -49,8 +49,8 @@ def at_paper(run):
 
 
 def chambers_of(grid):
-    """Every chamber of one final grid: his label array, his sizes, the degrees of the nodes in it, and the grid
-    as he sees it (1-cell soil pillars removed)."""
+    """Every chamber of one final grid: get_graph's label array and sizes, the degrees of the nodes in it, and
+    the grid as get_graph sees it (1-cell soil pillars removed)."""
     graph, image, expanded = get_graph((~grid).astype(np.uint8), SUPER_PIXEL_SIZE=super_pixel)   # 1 = soil
     labels = expanded[::super_pixel, ::super_pixel].astype(int)
     seen_open = image[::super_pixel, ::super_pixel] == 0
@@ -197,7 +197,7 @@ def save_examples(chambers, g, n):
         image[seen_open[window]] = (1, 1, 1)                       # tunnels, as get_graph sees them
         image[labels[window] == int(c["chamber"])] = matplotlib.colors.to_rgb(dig_colors[slow])
         ax.imshow(image, interpolation="nearest")
-        py, px = np.nonzero(seen_open[window] & ~grid[window])   # soil pillars he removes
+        py, px = np.nonzero(seen_open[window] & ~grid[window])   # soil pillars get_graph removes
         ax.plot(px, py, "o", color=pillar, markersize=3.5, linestyle="")
         ax.set_xticks(np.arange(-.5, 2 * h + 1), minor=True)
         ax.set_yticks(np.arange(-.5, 2 * h + 1), minor=True)
@@ -225,8 +225,8 @@ def save_examples(chambers, g, n):
     plt.close(fig)
 
 
-def save_his_view(g):
-    """His example plot (chambers_expanded, edges blue, chamber nodes orange, other nodes red) on our grids.
+def save_metrics_view(g):
+    """Example plot (chambers_expanded, edges blue, chamber nodes orange, other nodes red) on our grids.
     One run per N and dig time, the lowest seed whose num_chambers is the median, paper's values."""
     with open(here.parent / "Results" / "runs" / "sensitivity_graph_runs.csv", newline="") as f:
         rows = [r for r in csv.DictReader(f) if int(r["grid_size"]) == g and float(r["p_pass"]) == paper["p_pass"]
@@ -277,15 +277,15 @@ def save_his_view(g):
                plt.Line2D([], [], marker="o", color="red", markersize=3, linestyle="", label="other nodes"),
                plt.Rectangle((0, 0), 1, 1, color="#d9d2c5", label="soil (image_expanded == 1)")]
     fig.legend(handles=handles, loc="lower center", ncol=5, frameon=False, fontsize=9)
-    fig.suptitle(f"Ondrej's chambers: get_graph and calculate_network_metrics on our final grids "
+    fig.suptitle(f"Chambers: get_graph and calculate_network_metrics on our final grids "
                  f"({g} x {g}, paper's values)", fontsize=12, color=ink)
     fig.tight_layout(rect=(0, .04, 1, .97))
-    fig.savefig(out / f"his_chambers_grid{g}.png", dpi=150)
+    fig.savefig(out / f"pipeline_chambers_grid{g}.png", dpi=150)
     plt.close(fig)
 
 
-def save_his_areas(g):
-    """His chamber area numbers at the paper's values: total_chamber_area and avg_chamber_area per run
+def save_metrics_areas(g):
+    """Chamber area numbers at the paper's values: total_chamber_area and avg_chamber_area per run
     (calculate_network_metrics), and chamber_size of every chamber that counts (has a node)."""
     with open(here.parent / "Results" / "runs" / "sensitivity_graph_runs.csv", newline="") as f:
         runs = [r for r in csv.DictReader(f) if int(r["grid_size"]) == g and float(r["p_pass"]) == paper["p_pass"]
@@ -328,10 +328,10 @@ def save_his_areas(g):
     ax.set_xticks(range(len(ticks)), ticks, fontsize=8)
     ax.set_title("chamber_size of every chamber (line = median)", fontsize=10, color=ink)
     style(ax)
-    fig.suptitle(f"Ondrej's chamber area, in cells counted 1 cell in from the walls ({g} x {g}, paper's values, "
+    fig.suptitle(f"Chamber area, in cells counted 1 cell in from the walls ({g} x {g}, paper's values, "
                  f"100 seeds)", fontsize=12, color=ink)
     fig.tight_layout(rect=(0, 0, 1, .93))
-    fig.savefig(out / f"his_chamber_area_grid{g}.png", dpi=150)
+    fig.savefig(out / f"pipeline_chamber_area_grid{g}.png", dpi=150)
     plt.close(fig)
 
 
@@ -339,7 +339,7 @@ his_rows = ["avg_chamber_area", "num_chambers", "total_chamber_area"]
 ramp = ["#f9d2b8", "#f2a578", "#e2763f", "#b84c18", "#6e2606"]   # one hue, light to dark, for swept values
 
 
-def his_runs():
+def metric_runs():
     """Every run of Results/runs/sensitivity_graph_runs.csv (all grid sizes), numbers as numbers."""
     with open(here.parent / "Results" / "runs" / "sensitivity_graph_runs.csv", newline="") as f:
         runs = list(csv.DictReader(f))
@@ -349,8 +349,8 @@ def his_runs():
     return runs
 
 
-def save_his_by_grid(runs):
-    """His chamber metrics against arena size, paper's values, N = 3/9/15, slow and fast digging."""
+def save_metrics_by_grid(runs):
+    """Chamber metrics against arena size, paper's values, N = 3/9/15, slow and fast digging."""
     sizes = sorted({r["grid_size"] for r in runs})
     fig, axes = plt.subplots(1, 3, figsize=(13, 4))
     for ax, m in zip(axes, his_rows):
@@ -369,16 +369,16 @@ def save_his_by_grid(runs):
     handles = [plt.Line2D([], [], color=shades[k], linewidth=2, label=f"N = {n}") for k, n in enumerate(n_ants_axs)]
     handles += [plt.Line2D([], [], color=ink_muted, linewidth=2, marker="o", label="slow (dig time 1000)"),
                 plt.Line2D([], [], color=ink_muted, linewidth=1.2, linestyle=":", label="fast (dig time 1)")]
-    fig.suptitle(f"Ondrej's chamber metrics against arena size ({len(sizes)} grid sizes, paper's values, median "
+    fig.suptitle(f"Chamber metrics against arena size ({len(sizes)} grid sizes, paper's values, median "
                  f"over 100 seeds)", fontsize=12, color=ink)
     fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(.5, .93), ncol=5, frameon=False, fontsize=9)
     fig.tight_layout(rect=(0, 0, 1, .86))
-    fig.savefig(out / "his_by_grid.png", dpi=150)
+    fig.savefig(out / "metrics_by_grid.png", dpi=150)
     plt.close(fig)
 
 
-def save_his_params_by_grid(runs, n):
-    """Each swept parameter against arena size: his chamber metrics, slow digging, one line per value."""
+def save_metrics_params_by_grid(runs, n):
+    """Each swept parameter against arena size: the chamber metrics, slow digging, one line per value."""
     sizes = sorted({r["grid_size"] for r in runs})
     fig, axes = plt.subplots(len(his_rows), len(sweeps), figsize=(12, 9), sharey="row", squeeze=False)
     for col, name in enumerate(sweeps):
@@ -403,18 +403,18 @@ def save_his_params_by_grid(runs, n):
             axes[row, 0].set_ylabel(m, fontsize=9, color=ink)
     for row in range(len(his_rows)):
         axes[row, 0].set_ylim(bottom=0)
-    fig.suptitle(f"Ondrej's chamber metrics: each swept parameter at every arena size (N = {n}, dig time {slow}, "
+    fig.suptitle(f"Chamber metrics: each swept parameter at every arena size (N = {n}, dig time {slow}, "
                  f"median over 100 seeds)", fontsize=12, color=ink)
     fig.text(.5, .012, "Light to dark = the swept values in order. avg_chamber_area = total_chamber_area / "
              "num_chambers. Areas in cells, counted 1 cell in from the walls. The nest is one of the chambers.",
              ha="center", fontsize=8, color=ink_soft)
     fig.tight_layout(rect=(0, .03, 1, .96))
-    fig.savefig(out / f"his_params_by_grid_N{n}.png", dpi=150)
+    fig.savefig(out / f"metrics_params_by_grid_N{n}.png", dpi=150)
     plt.close(fig)
 
 
-def save_his_sweep(runs, g):
-    """His three chamber metrics against every swept parameter, N = 3/9/15, slow and fast digging."""
+def save_metrics_sweep(runs, g):
+    """The three chamber metrics against every swept parameter, N = 3/9/15, slow and fast digging."""
     runs = [r for r in runs if r["grid_size"] == g]
     rows = his_rows
     fig, axes = plt.subplots(len(rows), len(sweeps), figsize=(11, 8.6), sharey="row", squeeze=False)
@@ -445,13 +445,13 @@ def save_his_sweep(runs, g):
     handles = [plt.Line2D([], [], color=shades[k], linewidth=2, label=f"N = {n}") for k, n in enumerate(n_ants_axs)]
     handles += [plt.Line2D([], [], color=ink_muted, linewidth=2, marker="o", label="slow (dig time 1000)"),
                 plt.Line2D([], [], color=ink_muted, linewidth=1.2, linestyle=":", label="fast (dig time 1)")]
-    fig.suptitle(f"Ondrej's chamber metrics for every swept parameter ({g} x {g}, median over 100 seeds)",
+    fig.suptitle(f"Chamber metrics for every swept parameter ({g} x {g}, median over 100 seeds)",
                  fontsize=12, color=ink)
     fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(.5, .955), ncol=5, frameon=False, fontsize=9)
     fig.text(.5, .015, "avg_chamber_area = total_chamber_area / num_chambers. Areas in cells, counted 1 cell in "
              "from the walls. The nest is one of the chambers.", ha="center", fontsize=8, color=ink_soft)
     fig.tight_layout(rect=(0, .03, 1, .92))
-    fig.savefig(out / f"his_sweep_grid{g}.png", dpi=150)
+    fig.savefig(out / f"metrics_sweep_grid{g}.png", dpi=150)
     plt.close(fig)
 
 
@@ -509,14 +509,14 @@ def main():
     save_nest(runs, 200)
     save_map(200, 15, 4)
     save_examples(chambers, 200, 15)
-    save_his_view(100)
-    save_his_areas(100)
-    his = his_runs()
-    for g in sorted({r["grid_size"] for r in his}):
-        save_his_sweep(his, g)
-    save_his_by_grid(his)
+    save_metrics_view(100)
+    save_metrics_areas(100)
+    metric_rows = metric_runs()
+    for g in sorted({r["grid_size"] for r in metric_rows}):
+        save_metrics_sweep(metric_rows, g)
+    save_metrics_by_grid(metric_rows)
     for n in (9, 15):
-        save_his_params_by_grid(his, n)
+        save_metrics_params_by_grid(metric_rows, n)
     save_sweep(runs, 200)
     print(f"{len(runs):,} runs, {len(chambers):,} chambers at the paper's values. Saved sweep_figures/chambers/ "
           f"and Results/runs/chamber_sizes_*.csv")
